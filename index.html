@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NoirixSec Visitor Logger</title>
+</head>
+<body>
+  <h1>Welcome to a normal test site</h1>
+  
+
+  <script>
+    fetch("/log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        browser: navigator.userAgent,
+        screen: `${screen.width}x${screen.height}`,
+        language: navigator.language,
+        platform: navigator.platform
+      })
+    });
+  </script>
+</body>
+</html>
